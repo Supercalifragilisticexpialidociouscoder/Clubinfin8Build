@@ -1,0 +1,257 @@
+.page { 
+  padding-top: var(--navbar-height);
+  min-height: 100vh;
+  background-color: var(--color-bg);
+  padding-bottom: var(--space-20);
+}
+
+.container { 
+  max-width: var(--max-width-xl); 
+  margin: 0 auto; 
+  padding: 0 var(--space-6); 
+}
+
+.pageHeader { 
+  padding: var(--space-20) 0 var(--space-12); 
+  text-align: center;
+}
+
+.pageTitle { 
+  font-size: var(--font-size-4xl); 
+  font-weight: var(--font-weight-black);
+  letter-spacing: var(--letter-spacing-tighter);
+  color: var(--color-white); 
+  margin-bottom: var(--space-3); 
+  text-transform: uppercase;
+}
+
+.pageSubtitle { 
+  font-size: var(--font-size-lg); 
+  color: var(--color-text-secondary); 
+  max-width: 500px;
+  margin: 0 auto var(--space-8);
+}
+
+.summaryBadge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-xl);
+  padding: var(--space-4) var(--space-8);
+}
+
+.summaryCount {
+  font-size: var(--font-size-3xl);
+  font-weight: var(--font-weight-black);
+  color: var(--color-white);
+  line-height: 1;
+}
+
+.summaryLabel {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-widest);
+  font-weight: var(--font-weight-bold);
+  margin-top: var(--space-1);
+}
+
+/* Archive Grid */
+.archiveGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+/* Certificate Document Card */
+.certCard {
+  background: var(--glass-bg);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  position: relative;
+  transition: all 0.4s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 440px; /* Realistic proportion */
+  overflow: hidden;
+}
+
+.certCard::before {
+  content: '';
+  position: absolute;
+  top: 4px; left: 4px; right: 4px; bottom: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius-md);
+  pointer-events: none;
+}
+
+.certCard:hover {
+  transform: translateY(-4px);
+  border-color: rgba(212, 175, 55, 0.3); /* Subtle gold accent on hover */
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 20px rgba(212, 175, 55, 0.05);
+}
+
+/* Inner Layout */
+.certHeader {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-widest);
+  font-weight: var(--font-weight-bold);
+  margin-bottom: var(--space-8);
+}
+
+.certClub {
+  font-size: var(--font-size-xs);
+  color: rgba(212, 175, 55, 0.8); /* Restrained gold */
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-widest);
+  margin-bottom: var(--space-2);
+}
+
+.certEvent {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-white);
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--space-4);
+  font-family: serif; /* Elegant document feel */
+}
+
+.certType {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+  font-style: italic;
+  margin-bottom: var(--space-12);
+}
+
+.certFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: var(--space-4);
+}
+
+.certDate {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.verifiedBadge {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: #4ade80; /* Subtle green for verified */
+  font-size: 10px;
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.viewBtn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.viewBtnInner {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: var(--color-white);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--letter-spacing-wide);
+}
+
+.certCard:hover .viewBtn {
+  opacity: 1;
+}
+
+/* Search fallback if they still want it */
+.searchSection {
+  margin: var(--space-12) auto;
+  max-width: 600px;
+}
+
+.searchBar { 
+  display: flex; 
+  align-items: center; 
+  background: rgba(255, 255, 255, 0.05); 
+  border: 1px solid rgba(255, 255, 255, 0.1); 
+  border-radius: var(--radius-full); 
+  padding: var(--space-2) var(--space-4); 
+}
+
+.searchInput { 
+  flex: 1; 
+  background: transparent; 
+  border: none; 
+  color: var(--color-white); 
+  padding: var(--space-2) var(--space-4); 
+  outline: none; 
+}
+
+.searchBtn { 
+  background: var(--color-primary); 
+  color: var(--color-white); 
+  border: none; 
+  padding: var(--space-2) var(--space-6); 
+  border-radius: var(--radius-full); 
+  font-weight: var(--font-weight-medium); 
+  cursor: pointer; 
+}
+
+/* Empty State */
+.emptyState {
+  text-align: center;
+  padding: var(--space-24) 0;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-2xl);
+  margin-top: var(--space-8);
+}
+
+.emptyTitle {
+  font-size: var(--font-size-xl);
+  color: var(--color-white);
+  margin-bottom: var(--space-2);
+}
+
+.emptyDesc {
+  color: var(--color-text-secondary);
+  margin-bottom: var(--space-6);
+}
+
+.exploreBtn {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--color-white);
+  padding: var(--space-3) var(--space-6);
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-sm);
+  transition: background 0.3s ease;
+}
+
+.exploreBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}

@@ -1,0 +1,22 @@
+.page { padding-bottom: var(--space-20); }
+.container { max-width: var(--max-width-xl); margin: 0 auto; padding: 0 var(--space-6); }
+.pageHeader { background: linear-gradient(135deg, #17A2B8, #0E7490); padding: var(--space-16) 0; margin-bottom: var(--space-8); text-align: center; }
+.pageTitle { font-size: var(--font-size-4xl); color: white; margin-bottom: var(--space-3); }
+.pageSubtitle { font-size: var(--font-size-md); color: rgba(255,255,255,0.7); }
+
+.summaryGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6); margin-bottom: var(--space-8); }
+.statCard { background: var(--color-white); border: 1px solid var(--color-border-light); border-radius: var(--radius-xl); padding: var(--space-6); display: flex; align-items: center; gap: var(--space-4); }
+.statIcon { width: 56px; height: 56px; border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.statInfo { flex: 1; display: flex; flex-direction: column; gap: var(--space-1); }
+.statLabel { font-size: var(--font-size-sm); color: var(--color-text-muted); font-weight: var(--font-weight-medium); }
+.statValue { font-size: var(--font-size-2xl); font-weight: var(--font-weight-extrabold); color: var(--color-text-primary); line-height: 1; }
+.statTrend { font-size: var(--font-size-xs); color: var(--color-success); font-weight: var(--font-weight-semibold); display: flex; align-items: center; gap: var(--space-1); margin-top: var(--space-1); }
+
+.chartsGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-6); }
+.chartCard { background: var(--color-white); border: 1px solid var(--color-border-light); border-radius: var(--radius-xl); padding: var(--space-6); }
+.chartFull { grid-column: 1 / -1; }
+.chartTitle { font-size: var(--font-size-lg); font-weight: var(--font-weight-bold); margin-bottom: var(--space-6); color: var(--color-text-primary); }
+.chartWrap { height: 300px; width: 100%; }
+
+@media (max-width: 1023px) { .summaryGrid { grid-template-columns: repeat(2, 1fr); } .chartsGrid { grid-template-columns: 1fr; } }
+@media (max-width: 639px) { .summaryGrid { grid-template-columns: 1fr; } .pageHeader { padding: var(--space-10) 0; } .pageTitle { font-size: var(--font-size-2xl); } }
